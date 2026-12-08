@@ -87,7 +87,7 @@
       <div class="err" id="e-name"></div>
 
       <label class="f" for="sid">학번 <span class="req">*</span></label>
-      <input type="text" id="sid" maxlength="20" inputmode="numeric" autocomplete="off">
+      <input type="text" id="sid" maxlength="12" inputmode="numeric" autocomplete="off" placeholder="예) 2610485">
       <div class="err" id="e-sid"></div>
 
       <label class="f" for="phone">휴대폰번호 <span class="req">*</span></label>
@@ -185,7 +185,7 @@
   });
 
   const DEFAULT_CFG = { title: '「내 일(My Job)의 한 컷」', minText: 100, maxText: 200, requiredText: 10, minPhotos: 1, maxPhotos: 10,
-                        maxBytes: 5 * 1024 * 1024, studentIdPattern: '^[0-9]+$',
+                        maxBytes: 5 * 1024 * 1024, studentIdPattern: '^[0-9]{7}$',
                         topics: ['지금의 내 일 (현재 일하는 곳)', '미래의 내 일 (일하고 싶은 곳)',
                                  '내가 만들 내 일 (창업하고 싶은 공간)'],
                         closed: false };
@@ -204,6 +204,9 @@
   $('photoHint').textContent = PHOTO_RANGE + ', ' + Math.round(CFG.maxBytes / 1048576) + 'MB 이하'
     + (CFG.maxPhotos === 1 ? ' (다시 고르면 바뀝니다)' : '');
   $('text').placeholder = CFG.minText + '~' + CFG.maxText + '자로 작성해 주세요.\n예) 지금 아르바이트하는 카페입니다. 손님들이 편하게 머무는 모습을 보면서, 저도 언젠가 동네 사람들의 아지트가 되는 카페를 열고 싶어졌습니다.';
+
+  /* 학번은 숫자만 남긴다 */
+  $('sid').addEventListener('input', (e) => { e.target.value = e.target.value.replace(/[^0-9]/g, '').slice(0, 7); });
 
   /* 응모 주제 */
   CFG.topics.forEach((t, i) => {
@@ -306,7 +309,7 @@
     ok &= set('name', $('name').value.trim() ? '' : '이름을 입력해 주세요.');
     const sid = $('sid').value.trim();
     ok &= set('sid', !sid ? '학번을 입력해 주세요.'
-                 : (new RegExp(CFG.studentIdPattern).test(sid) ? '' : '학번 형식이 올바르지 않습니다(숫자만).'));
+                 : (new RegExp(CFG.studentIdPattern).test(sid) ? '' : '학번은 숫자 7자리로 입력해 주세요.'));
     const phone = $('phone').value.replace(/[^0-9]/g, '');
     ok &= set('phone', !phone ? '휴대폰번호를 입력해 주세요.'
                    : (/^01[016789][0-9]{7,8}$/.test(phone) ? '' : '휴대폰번호 형식이 올바르지 않습니다.'));
